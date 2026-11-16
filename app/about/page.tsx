@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight01Icon, ViewIcon, Target02Icon, JarIcon, ChartIncreaseIcon } from '@hugeicons/core-free-icons'
 import { Button, CategoryCard, HeroImage, ImageReveal, Reveal, SectionTitle } from '@/components/site'
 import { TextRevealByWord } from '@/components/ui/text-reveal'
 import { categories } from '@/data/products'
@@ -127,60 +127,94 @@ export default function About() {
         </section>
 
         {/* WHAT WE DO / OUR FUTURE */}
-        <section className={`${screenH} bg-off-white flex items-center px-5 py-16 sm:px-[7vw] sm:py-20`}>
-          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-[6vw]">
-            <Reveal>
-              <span className="text-forest inline-flex items-center gap-2 text-[13px] font-bold tracking-[.16em] uppercase">
-                What We Do
-              </span>
-              <h3 className="my-5 text-[26px] leading-[1.15] font-extrabold tracking-[-.02em] sm:text-[34px]">
-                Cold-pressed, farmer-sourced, made for everyday households.
-              </h3>
-              <p className="text-muted m-0 max-w-[540px] text-[15px] leading-[1.75] sm:text-[16px]">
-                Our journey began with a premium range of cold-pressed edible oils — mustard (black &amp; yellow), coconut, and groundnut —
-                crafted using traditional extraction methods that preserve natural flavor and nutrition. By sourcing directly from farmers,
-                we ensure fair trade, reduce costs, and make high-quality products accessible and affordable to households.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <span className="text-forest inline-flex items-center gap-2 text-[13px] font-bold tracking-[.16em] uppercase">
-                Our Future
-              </span>
-              <h3 className="my-5 text-[26px] leading-[1.15] font-extrabold tracking-[-.02em] sm:text-[34px]">
-                Building a holistic, natural FMCG portfolio.
-              </h3>
-              <p className="text-muted m-0 max-w-[540px] text-[15px] leading-[1.75] sm:text-[16px]">
-                Looking ahead, we are expanding into natural salts, spices, mineral water, and wellness beverages. Our goal is not just to
-                sell products, but to create a movement around healthy living — making natural, clean-label, and affordable wellness a part
-                of every family&apos;s lifestyle.
-              </p>
-            </Reveal>
+        <section className="bg-off-white px-5 py-14 sm:px-[7vw] sm:py-20">
+          <div className="mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+            {[
+              {
+                label: 'What We Do',
+                icon: JarIcon,
+                bar: 'bg-forest',
+                title: 'Cold-pressed, farmer-sourced, made for everyday households.',
+                copy: 'Our journey began with a premium range of cold-pressed edible oils — mustard (black & yellow), coconut, and groundnut — crafted using traditional extraction methods that preserve natural flavor and nutrition. By sourcing directly from farmers, we ensure fair trade, reduce costs, and make high-quality products accessible and affordable to households.',
+              },
+              {
+                label: 'Our Future',
+                icon: ChartIncreaseIcon,
+                bar: 'bg-orange',
+                title: 'Building a holistic, natural FMCG portfolio.',
+                copy: "Looking ahead, we are expanding into natural salts, spices, mineral water, and wellness beverages. Our goal is not just to sell products, but to create a movement around healthy living — making natural, clean-label, and affordable wellness a part of every family's lifestyle.",
+              },
+            ].map((item, i) => (
+              <Reveal
+                key={item.label}
+                delay={i * 0.1}
+                className="border-line group hover:border-forest relative overflow-hidden border bg-white p-6 transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_24px_50px_-24px_rgba(16,36,27,0.3)] sm:p-9"
+              >
+                <span className={`absolute inset-x-0 top-0 h-[3px] ${item.bar}`} />
+                <HugeiconsIcon
+                  icon={item.icon}
+                  size={150}
+                  strokeWidth={1}
+                  className="text-forest/[0.05] pointer-events-none absolute -right-6 -bottom-6"
+                />
+                <div className="relative">
+                  <span className="bg-forest group-hover:bg-orange flex h-14 w-14 items-center justify-center text-white transition-colors duration-500">
+                    <HugeiconsIcon icon={item.icon} size={28} />
+                  </span>
+                  <span className="text-forest mt-6 block text-[13px] font-bold tracking-[.16em] uppercase">{item.label}</span>
+                  <h3 className="mt-3 mb-4 text-[24px] leading-[1.15] font-extrabold tracking-[-.02em] sm:text-[32px]">{item.title}</h3>
+                  <p className="text-muted m-0 text-[15px] leading-[1.7] sm:text-[16px]">{item.copy}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </section>
 
         {/* VISION & MISSION */}
-        <section className={`${screenH} bg-charcoal relative flex items-center overflow-hidden px-5 py-16 text-white sm:px-[7vw] sm:py-20`}>
+        <section className="bg-charcoal relative overflow-hidden px-5 py-14 text-white sm:px-[7vw] sm:py-20">
           <div className="from-blue to-purple pointer-events-none absolute top-[15%] left-[-100px] h-[280px] w-[280px] bg-gradient-to-br opacity-[0.16] blur-[110px]" />
-          <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-[6vw]">
-            <Reveal>
-              <span className="inline-flex items-center gap-2 text-[13px] font-bold tracking-[.16em] text-[#4fbf7e] uppercase">Vision</span>
-              <h3 className="my-5 text-[28px] leading-[1.15] font-extrabold tracking-[-.02em] sm:text-[38px]">
-                To be a trusted FMCG brand that redefines healthy living.
-              </h3>
-              <p className="m-0 max-w-[480px] text-[15px] leading-[1.75] text-white/75 sm:text-[16px]">
-                Making natural, authentic, and affordable food products accessible to every household.
-              </p>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <span className="text-orange inline-flex items-center gap-2 text-[13px] font-bold tracking-[.16em] uppercase">Mission</span>
-              <h3 className="my-5 text-[28px] leading-[1.15] font-extrabold tracking-[-.02em] sm:text-[38px]">
-                To deliver pure and affordable wellness foods.
-              </h3>
-              <p className="m-0 max-w-[480px] text-[15px] leading-[1.75] text-white/75 sm:text-[16px]">
-                By sourcing directly from farmers, preserving natural nutrition through minimal processing, and making healthy living
-                accessible to every household.
-              </p>
-            </Reveal>
+          <div className="from-orange to-red pointer-events-none absolute -right-20 -bottom-20 h-[260px] w-[260px] bg-gradient-to-br opacity-[0.14] blur-[110px]" />
+          <div className="relative mx-auto grid w-full max-w-[1400px] grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2">
+            {[
+              {
+                label: 'Vision',
+                icon: ViewIcon,
+                accent: 'text-[#4fbf7e]',
+                bar: 'bg-[#4fbf7e]',
+                title: 'To be a trusted FMCG brand that redefines healthy living.',
+                copy: 'Making natural, authentic, and affordable food products accessible to every household.',
+              },
+              {
+                label: 'Mission',
+                icon: Target02Icon,
+                accent: 'text-orange',
+                bar: 'bg-orange',
+                title: 'To deliver pure and affordable wellness foods.',
+                copy: 'By sourcing directly from farmers, preserving natural nutrition through minimal processing, and making healthy living accessible to every household.',
+              },
+            ].map((item, i) => (
+              <Reveal
+                key={item.label}
+                delay={i * 0.1}
+                className="relative overflow-hidden border border-white/15 bg-white/[0.04] p-6 transition-colors duration-300 hover:bg-white/[0.07] sm:p-9"
+              >
+                <span className={`absolute inset-x-0 top-0 h-[3px] ${item.bar}`} />
+                <HugeiconsIcon
+                  icon={item.icon}
+                  size={150}
+                  strokeWidth={1}
+                  className="pointer-events-none absolute -right-6 -bottom-6 text-white/[0.05]"
+                />
+                <div className="relative">
+                  <span className="flex h-14 w-14 items-center justify-center bg-white/10">
+                    <HugeiconsIcon icon={item.icon} size={28} className={item.accent} />
+                  </span>
+                  <span className={`mt-6 block text-[13px] font-bold tracking-[.16em] uppercase ${item.accent}`}>{item.label}</span>
+                  <h3 className="mt-3 mb-4 text-[26px] leading-[1.15] font-extrabold tracking-[-.02em] sm:text-[34px]">{item.title}</h3>
+                  <p className="m-0 max-w-[520px] text-[15px] leading-[1.7] text-white/75 sm:text-[16px]">{item.copy}</p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </section>
 
