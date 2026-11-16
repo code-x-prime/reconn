@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon, DropletIcon, TractorIcon, ExpandIcon, Wallet01Icon } from '@hugeicons/core-free-icons'
+import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
 import { Button, CategoryCard, HeroImage, ImageReveal, Reveal, SectionTitle } from '@/components/site'
 import { TextRevealByWord } from '@/components/ui/text-reveal'
 import { categories } from '@/data/products'
@@ -25,29 +25,6 @@ const qualityFocusPoints = [
   { title: 'Careful Selection', copy: 'Attention to the ingredients and materials that go into every category.' },
   { title: 'Consistent Standards', copy: 'The same approach applied across every batch and category.' },
   { title: 'Considered Presentation', copy: 'Products presented with care, from packaging to information.' },
-]
-
-const services = [
-  {
-    icon: DropletIcon,
-    title: 'Cold-Pressed Edible Oils',
-    copy: 'Offering mustard (black & yellow), coconut, and groundnut oils with maximum nutrition and natural flavor.',
-  },
-  {
-    icon: TractorIcon,
-    title: 'Direct Farmer Sourcing',
-    copy: 'Partnering with farmers to procure natural ingredients directly, ensuring authenticity, sustainability, and fair pricing.',
-  },
-  {
-    icon: ExpandIcon,
-    title: 'Natural FMCG Expansion',
-    copy: 'Future product portfolio to include natural salts, spices, mineral water, and wellness beverages, catering to evolving consumer needs.',
-  },
-  {
-    icon: Wallet01Icon,
-    title: 'Affordable Health Solutions',
-    copy: 'Delivering high-quality natural products at consumer-friendly prices, making wellness accessible to every household.',
-  },
 ]
 
 const team = [
@@ -204,28 +181,6 @@ export default function About() {
                 accessible to every household.
               </p>
             </Reveal>
-          </div>
-        </section>
-
-        {/* OUR SERVICES */}
-        <section className={`${screenH} bg-cream flex items-center px-5 py-16 sm:px-[7vw] sm:py-20`}>
-          <div className="mx-auto w-full max-w-[1400px]">
-            <SectionTitle eyebrow="What we offer" title={<>Our services.</>} />
-            <div className="mt-10 grid grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-              {services.map((s, i) => (
-                <Reveal
-                  key={s.title}
-                  delay={i * 0.08}
-                  className="group border-line hover:border-forest relative border bg-white pt-10 pb-7 text-center transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_24px_50px_-20px_rgba(16,36,27,0.25)]"
-                >
-                  <span className="bg-forest group-hover:bg-orange relative mx-auto flex h-16 w-16 items-center justify-center text-white transition-colors duration-500 [clip-path:polygon(25%_5%,75%_5%,100%_50%,75%_95%,25%_95%,0%_50%)]">
-                    <HugeiconsIcon icon={s.icon} size={26} />
-                  </span>
-                  <h3 className="mx-6 mt-6 text-[19px] leading-[1.2] font-extrabold tracking-[-.01em]">{s.title}</h3>
-                  <p className="text-muted mx-6 mt-3 text-[14px] leading-[1.65]">{s.copy}</p>
-                </Reveal>
-              ))}
-            </div>
           </div>
         </section>
 

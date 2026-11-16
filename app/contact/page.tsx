@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Call02Icon, Mail01Icon, Location01Icon } from '@hugeicons/core-free-icons'
-import { ContactForm, Reveal } from '@/components/site'
+import { ContactForm, Reveal, socialLinks } from '@/components/site'
 import { contactDetails } from '@/data/contact'
 
 export const metadata = {
@@ -115,6 +115,21 @@ export default function Contact() {
                       )}
                     </span>
                   </div>
+                ))}
+              </div>
+              <div className="mt-8 flex items-center gap-4">
+                <span className="text-[11px] font-bold tracking-[.14em] text-white/55 uppercase">Follow us</span>
+                {socialLinks.map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Reconn on ${s.label}`}
+                    className="bg-forest hover:bg-orange flex h-11 w-11 items-center justify-center text-white transition-colors duration-300"
+                  >
+                    <HugeiconsIcon icon={s.icon} size={20} />
+                  </a>
                 ))}
               </div>
             </Reveal>

@@ -20,6 +20,8 @@ import {
   Honey01Icon,
   DropletIcon,
   PepperIcon,
+  Facebook01Icon,
+  InstagramIcon,
 } from '@hugeicons/core-free-icons'
 import { categories, categoryCopy, imageSizes, Product, products, productHref } from '@/data/products'
 import { contactDetails, whatsapp } from '@/data/contact'
@@ -383,6 +385,11 @@ export function Header() {
 
 const footerBusiness = ['Business Enquiry', 'Distribution', 'Dealership']
 
+export const socialLinks = [
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595285346601', icon: Facebook01Icon },
+  { label: 'Instagram', href: 'https://www.instagram.com/revonafoods/', icon: InstagramIcon },
+]
+
 /** Floating WhatsApp chat button, fixed bottom-right on every page. */
 export function WhatsAppFloat() {
   return (
@@ -455,7 +462,21 @@ export function Footer() {
           <p className="text-muted m-0 mt-3 max-w-[340px] text-[14px] leading-[1.75]">
             Quality-focused agro and food products across Ghee, Honey, Edible Oils and Spices.
           </p>
-          <div className="mt-6 flex flex-wrap gap-2">
+          <div className="mt-6 flex items-center gap-3">
+            {socialLinks.map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Reconn on ${s.label}`}
+                className="bg-forest hover:bg-orange flex h-11 w-11 items-center justify-center text-white transition-colors duration-300"
+              >
+                <HugeiconsIcon icon={s.icon} size={20} />
+              </a>
+            ))}
+          </div>
+          <div className="mt-4 flex flex-wrap gap-2">
             {categories.map((c) => (
               <Link
                 key={c.slug}
