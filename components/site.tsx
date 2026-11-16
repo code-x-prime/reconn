@@ -20,11 +20,9 @@ import {
   Honey01Icon,
   DropletIcon,
   PepperIcon,
-  Facebook01Icon,
-  InstagramIcon,
 } from '@hugeicons/core-free-icons'
 import { categories, categoryCopy, imageSizes, Product, products, productHref } from '@/data/products'
-import { contactDetails, whatsapp } from '@/data/contact'
+import { contactDetails, socialLinks, whatsapp } from '@/data/contact'
 
 const contactIcons = { phone: Call02Icon, email: Mail01Icon, address: Location01Icon }
 
@@ -385,10 +383,6 @@ export function Header() {
 
 const footerBusiness = ['Business Enquiry', 'Distribution', 'Dealership']
 
-export const socialLinks = [
-  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595285346601', icon: Facebook01Icon },
-  { label: 'Instagram', href: 'https://www.instagram.com/revonafoods/', icon: InstagramIcon },
-]
 
 /** Floating WhatsApp chat button, fixed bottom-right on every page. */
 export function WhatsAppFloat() {

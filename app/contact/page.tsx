@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { Call02Icon, Mail01Icon, Location01Icon } from '@hugeicons/core-free-icons'
-import { ContactForm, Reveal, socialLinks } from '@/components/site'
-import { contactDetails } from '@/data/contact'
+import { ContactForm, Reveal } from '@/components/site'
+import { contactDetails, socialLinks } from '@/data/contact'
 
 export const metadata = {
   title: 'Contact RECONN | Business & Product Enquiries',

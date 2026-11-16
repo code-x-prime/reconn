@@ -1,3 +1,10 @@
+import { Facebook01Icon, InstagramIcon } from '@hugeicons/core-free-icons'
+
+export const socialLinks = [
+  { label: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61595285346601', icon: Facebook01Icon },
+  { label: 'Instagram', href: 'https://www.instagram.com/revonafoods/', icon: InstagramIcon },
+]
+
 export const contactDetails = [
   {
     kind: 'phone',
