@@ -289,22 +289,6 @@ export function Header() {
         </nav>
 
         <div className="hidden flex-none items-center gap-3 min-[900px]:flex">
-          <a
-            href={whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Chat on WhatsApp ${whatsapp.display}`}
-            className="border-line group text-ink flex items-center gap-2.5 border bg-white px-4 py-[11px] text-[11px] font-bold tracking-[.12em] uppercase transition-colors duration-300 hover:border-[#25D366]"
-          >
-            <Image
-              src="/whatsapp.png"
-              alt=""
-              width={24}
-              height={24}
-              className="h-6 w-6 transition-transform duration-300 group-hover:scale-110"
-            />
-            WhatsApp
-          </a>
           <Link
             href="/contact"
             className="bg-forest hover:bg-orange group flex flex-none items-center justify-center gap-3 px-[22px] py-4 text-[11px] font-bold tracking-[.12em] text-white uppercase transition-colors duration-300"
@@ -319,15 +303,6 @@ export function Header() {
         </div>
 
         <div className="flex flex-none items-center gap-2 min-[900px]:hidden">
-          <a
-            href={whatsapp.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Chat on WhatsApp"
-            className="border-line flex h-11 w-11 items-center justify-center border bg-white"
-          >
-            <Image src="/whatsapp.png" alt="" width={26} height={26} className="h-[26px] w-[26px]" />
-          </a>
           <button
             className="bg-forest flex h-11 w-11 flex-none items-center justify-center border-0 text-white"
             onClick={() => setOpen(!open)}
@@ -437,13 +412,12 @@ export function WhatsAppFloat() {
 
 export function Footer() {
   return (
-    <footer className="bg-forest-dark relative overflow-hidden text-white">
-      <div className="from-orange to-red pointer-events-none absolute -top-24 -right-20 h-[340px] w-[340px] bg-gradient-to-br opacity-[0.16] blur-[120px]" />
-      <div className="from-blue to-purple pointer-events-none absolute bottom-10 -left-24 h-[300px] w-[300px] bg-gradient-to-br opacity-[0.12] blur-[120px]" />
-
+    <footer className="text-ink relative overflow-hidden bg-white">
       {/* CTA band */}
-      <div className="relative border-b border-white/12 px-5 py-14 sm:px-[7vw] sm:py-20">
-        <div className="mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
+      <div className="bg-forest relative overflow-hidden px-5 py-14 text-white sm:px-[7vw] sm:py-20">
+        <div className="from-orange to-red pointer-events-none absolute -top-24 -right-20 h-[340px] w-[340px] bg-gradient-to-br opacity-[0.25] blur-[120px]" />
+        <div className="pointer-events-none absolute -bottom-24 -left-20 h-[300px] w-[300px] bg-gradient-to-br from-[#4fbf7e] to-transparent opacity-[0.2] blur-[120px]" />
+        <div className="relative mx-auto flex max-w-[1400px] flex-col items-start justify-between gap-8 lg:flex-row lg:items-end">
           <h2 className="m-0 text-[36px] leading-[1] font-extrabold tracking-[-.03em] sm:text-[clamp(44px,5.4vw,80px)]">
             LET&apos;S BUILD
             <br />
@@ -472,36 +446,30 @@ export function Footer() {
       </div>
 
       {/* Links */}
-      <div className="relative mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-12 px-5 py-14 sm:px-[7vw] sm:py-20 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-[4vw]">
+      <div className="relative mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-10 px-5 pt-14 pb-10 sm:px-[7vw] sm:pt-20 sm:pb-12 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-[3vw] [&>div:not(:first-child)]:lg:border-l [&>div:not(:first-child)]:lg:border-[#e2e5e0] [&>div:not(:first-child)]:lg:pl-[2.5vw]">
         <div className="col-span-2 lg:col-span-1">
           <div className="relative h-[60px] w-[190px] sm:h-[70px] sm:w-[220px]">
-            <Image src="/reconn-logo.png" alt="Reconn Agro India Pvt. Ltd." fill sizes="220px" className="bg-white object-contain p-2" />
+            <Image src="/reconn-logo.png" alt="Reconn Agro India Pvt. Ltd." fill sizes="220px" className="object-contain object-left" />
           </div>
-          <p className="m-0 mt-6 text-[13px] font-extrabold tracking-[.14em] text-white uppercase">Reconn Agro India Pvt. Ltd.</p>
-          <p className="m-0 mt-3 max-w-[340px] text-[14px] leading-[1.75] text-white/65">
+          <p className="text-forest m-0 mt-6 text-[13px] font-extrabold tracking-[.14em] uppercase">Reconn Agro India Pvt. Ltd.</p>
+          <p className="text-muted m-0 mt-3 max-w-[340px] text-[14px] leading-[1.75]">
             Quality-focused agro and food products across Ghee, Honey, Edible Oils and Spices.
           </p>
-          <address className="mt-6 flex flex-col gap-4 text-[13px] leading-[1.7] text-white/70 not-italic">
-            {contactDetails.map((detail) => (
-              <div key={detail.label} className="flex items-start gap-3">
-                <HugeiconsIcon icon={contactIcons[detail.kind]} size={18} className="text-orange mt-1 flex-none" />
-                <div className="min-w-0">
-                  <span className="block text-[11px] font-bold tracking-[.1em] text-white/45 uppercase">{detail.label}</span>
-                  {'href' in detail ? (
-                    <a href={detail.href} className="hover:text-orange break-words transition-colors">
-                      {detail.value}
-                    </a>
-                  ) : (
-                    <span>{detail.value}</span>
-                  )}
-                </div>
-              </div>
+          <div className="mt-6 flex flex-wrap gap-2">
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/products/${c.slug}`}
+                className="border-line text-forest hover:bg-forest border px-3 py-1.5 text-[11px] font-bold tracking-[.1em] uppercase transition-colors duration-300 hover:text-white"
+              >
+                {c.name}
+              </Link>
             ))}
-          </address>
+          </div>
         </div>
 
         <div className="flex flex-col gap-4">
-          <p className="m-0 mb-2 text-[11px] font-bold tracking-[.16em] text-white/45 uppercase">Company</p>
+          <p className="text-forest m-0 mb-2 text-[11px] font-bold tracking-[.16em] uppercase">Company</p>
           {[
             { l: 'Home', h: '/' },
             { l: 'About', h: '/about' },
@@ -511,7 +479,7 @@ export function Footer() {
             <Link
               key={x.l}
               href={x.h}
-              className="group hover:text-orange flex w-fit items-center gap-2 text-[14px] text-white/85 transition-all duration-300 hover:translate-x-1"
+              className="group text-ink/80 hover:text-orange flex w-fit items-center gap-2 text-[14px] transition-all duration-300 hover:translate-x-1"
             >
               {x.l}
             </Link>
@@ -519,12 +487,12 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-4">
-          <p className="m-0 mb-2 text-[11px] font-bold tracking-[.16em] text-white/45 uppercase">Products</p>
+          <p className="text-forest m-0 mb-2 text-[11px] font-bold tracking-[.16em] uppercase">Products</p>
           {categories.map((c) => (
             <Link
               key={c.slug}
               href={`/products/${c.slug}`}
-              className="hover:text-orange w-fit text-[14px] text-white/85 transition-all duration-300 hover:translate-x-1"
+              className="text-ink/80 hover:text-orange w-fit text-[14px] transition-all duration-300 hover:translate-x-1"
             >
               {c.name}
             </Link>
@@ -532,36 +500,65 @@ export function Footer() {
         </div>
 
         <div className="col-span-2 flex flex-col gap-4 sm:col-span-1">
-          <p className="m-0 mb-2 text-[11px] font-bold tracking-[.16em] text-white/45 uppercase">Business</p>
+          <p className="text-forest m-0 mb-2 text-[11px] font-bold tracking-[.16em] uppercase">Business</p>
           {footerBusiness.map((b) => (
             <Link
               key={b}
               href="/contact"
-              className="hover:text-orange w-fit text-[14px] text-white/85 transition-all duration-300 hover:translate-x-1"
+              className="text-ink/80 hover:text-orange w-fit text-[14px] transition-all duration-300 hover:translate-x-1"
             >
               {b}
             </Link>
           ))}
           <Link
             href="/contact"
-            className="hover:text-orange mt-2 flex items-center gap-[9px] text-[13px] font-bold text-white transition-colors"
+            className="text-forest hover:text-orange mt-2 flex items-center gap-[9px] text-[13px] font-bold transition-colors"
           >
             Send an enquiry <HugeiconsIcon icon={ArrowUpRight01Icon} size={15} className="text-orange" />
           </Link>
         </div>
       </div>
 
+      {/* Contact cards */}
+      <div className="relative mx-auto max-w-[1400px] px-5 pb-12 sm:px-[7vw] sm:pb-16">
+        <address className="grid grid-cols-1 gap-4 not-italic sm:grid-cols-2 lg:grid-cols-4">
+          {contactDetails.map((detail, i) => (
+            <div
+              key={detail.label}
+              className="bg-cream border-t-[3px] p-5 sm:p-6"
+              style={{ borderTopColor: ['#d4a62a', '#ff6a00', '#174d32', '#f04424'][i % 4] }}
+            >
+              <div className="flex items-center gap-3">
+                <span className="text-forest flex h-9 w-9 flex-none items-center justify-center bg-white">
+                  <HugeiconsIcon icon={contactIcons[detail.kind]} size={18} />
+                </span>
+                <span className="text-forest text-[11px] font-bold tracking-[.14em] uppercase">{detail.label}</span>
+              </div>
+              <div className="text-ink mt-4 text-[14px] leading-[1.65] font-medium">
+                {'href' in detail ? (
+                  <a href={detail.href} className="hover:text-orange break-words transition-colors">
+                    {detail.value}
+                  </a>
+                ) : (
+                  <span>{detail.value}</span>
+                )}
+              </div>
+            </div>
+          ))}
+        </address>
+      </div>
+
       {/* Big wordmark */}
-      <div className="relative select-none">
+      <div className="bg-light-green relative overflow-hidden pt-8 select-none sm:pt-12">
         <p
           aria-hidden
-          className="m-0 px-2 text-center text-[clamp(64px,19vw,300px)] leading-[0.8] font-extrabold tracking-[-.05em] text-transparent [-webkit-text-stroke:1.5px_rgba(255,255,255,0.3)]"
+          className="m-0 px-2 text-center text-[clamp(64px,19vw,300px)] leading-[0.8] font-extrabold tracking-[-.05em] text-transparent [-webkit-text-stroke:2px_rgba(23,77,50,0.4)]"
         >
           RECONN
         </p>
       </div>
 
-      <div className="relative border-t border-white/12 px-5 py-5 sm:px-[7vw]">
+      <div className="bg-forest-dark relative px-5 py-5 text-white sm:px-[7vw]">
         <div className="mx-auto flex max-w-[1400px] flex-col justify-between gap-2 text-[11px] tracking-[.08em] text-white/50 uppercase sm:flex-row">
           <span>© 2026 Reconn Agro India Pvt. Ltd. All Rights Reserved.</span>
           <span>Agriculture. Manufacturing. Quality.</span>

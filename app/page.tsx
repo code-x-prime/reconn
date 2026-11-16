@@ -3,12 +3,8 @@ import Link from 'next/link'
 import { HugeiconsIcon } from '@hugeicons/react'
 import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
 import { Button, HeroImage, ImageReveal, Reveal, SectionTitle } from '@/components/site'
-import { HeroShowcase } from '@/components/hero-showcase'
 import { ProductShowcase } from '@/components/product-showcase'
 import { QualityGrid } from '@/components/quality-grid'
-import { CategoryPanels } from '@/components/products-view'
-import { TextRevealByWord } from '@/components/ui/text-reveal'
-import { categories } from '@/data/products'
 
 export const metadata = {
   title: 'RECONN | Agro India Pvt. Ltd.',
@@ -73,7 +69,7 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#10241b] to-transparent" />
           <div className="from-blue to-purple pointer-events-none absolute top-[-100px] right-[-60px] h-[340px] w-[340px] rounded-full bg-gradient-to-br opacity-[0.2] blur-[110px]" />
           <div className="from-orange to-red pointer-events-none absolute bottom-[10%] left-[-60px] h-[240px] w-[240px] rounded-full bg-gradient-to-br opacity-[0.16] blur-[100px]" />
-          <div className="relative z-[2] mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-4 px-5 py-6 sm:px-[7vw] sm:py-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-[4vw]">
+          <div className="relative z-[2] mx-auto grid w-full max-w-[1400px] grid-cols-1 items-center gap-4 px-5 py-6 sm:px-[7vw] sm:py-10">
             <Reveal>
               <span className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-[11px] font-bold tracking-[.16em] text-white/85 uppercase backdrop-blur-md sm:text-[12px]">
                 <span className="bg-orange h-2 w-2 animate-pulse rounded-full" />
@@ -108,7 +104,6 @@ export default function Home() {
                 <span>Spices</span>
               </div>
             </Reveal>
-            <HeroShowcase categories={categories} />
           </div>
         </section>
 
@@ -175,24 +170,9 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* 03 PRODUCT CATEGORIES */}
-        <section className="bg-cream flex min-h-[calc(100svh-71px)] items-center px-5 py-14 sm:min-h-[calc(100svh-87px)] sm:px-[7vw] sm:py-16">
-          <div className="mx-auto w-full max-w-[1400px]">
-            <SectionTitle
-              eyebrow="Our range"
-              title={
-                <>
-                  EVERYDAY FOOD
-                  <br />
-                  CATEGORIES.
-                </>
-              }
-              copy="Explore the product categories that form the Reconn range."
-            />
-            <div className="mt-12 h-[520px] sm:mt-16 sm:h-[440px] lg:h-[500px]">
-              <CategoryPanels />
-            </div>
-          </div>
+        {/* 03 PRODUCT RANGE */}
+        <section className="bg-white px-5 py-16 sm:px-[7vw] sm:py-24 lg:py-[110px]">
+          <ProductShowcase />
         </section>
 
         {/* 04 MANUFACTURING CAPABILITIES */}
@@ -281,26 +261,6 @@ export default function Home() {
               ))}
             </div>
           </div>
-        </section>
-
-        {/* 06 BRAND STATEMENT */}
-        <section className="bg-off-white relative">
-          <div className="pointer-events-none sticky top-0 h-0">
-            <div className="from-blue to-purple absolute top-[50vh] left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br opacity-[0.09] blur-[130px]" />
-          </div>
-          <TextRevealByWord
-            text={[
-              { text: 'ROOTED IN', className: 'text-ink' },
-              { text: 'AGRICULTURE.', className: 'text-forest' },
-              { text: 'BUILT FOR', className: 'text-ink' },
-              { text: 'EVERYDAY LIFE.', className: 'text-gradient-orange-red' },
-            ]}
-          />
-        </section>
-
-        {/* 07 PRODUCT RANGE */}
-        <section className="bg-white px-5 py-16 sm:px-[7vw] sm:py-24 lg:py-[110px]">
-          <ProductShowcase />
         </section>
 
         {/* 08 QUALITY APPROACH */}
