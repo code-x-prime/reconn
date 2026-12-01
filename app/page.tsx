@@ -14,6 +14,8 @@ export const metadata = {
 const heroImage = '/images/home-hero-new.png'
 const manufacturingImage = '/images/home-manufacturing-new.jpg'
 
+const aboutImage = '/images/home-who-farm.png'
+
 const aboutParagraphs = [
   'Reconn Agro India Pvt. Ltd. is a forward-thinking FMCG company with a mission to reconnect people with nature through food.',
   'We are dedicated to creating pure, natural, and health-oriented products that inspire everyday wellness, while staying true to authenticity, sustainability, and transparency.',
@@ -129,8 +131,14 @@ export default function Home() {
         </section>
 
         {/* 02 ABOUT RECONN */}
-        <section className="mx-auto max-w-[1400px] px-5 py-10 sm:px-[7vw] sm:py-14 lg:py-16">
-          <Reveal className="max-w-[860px]">
+        <section className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-5 py-10 sm:gap-12 sm:px-[7vw] sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:gap-[5vw] lg:py-16">
+          <ImageReveal
+            src={aboutImage}
+            alt="An Indian farming family in a blooming mustard field at golden hour, holding a basket of fresh harvest"
+            sizes="(min-width:1024px) 45vw, 100vw"
+            className="mx-auto aspect-[4/5] w-full max-w-[520px] lg:mx-0 lg:max-w-none"
+          />
+          <Reveal>
             <span className="text-forest inline-flex items-center gap-2 text-[13px] font-bold tracking-[.16em] uppercase">Who We Are</span>
             <h2 className="my-6 text-[40px] leading-[1.02] font-extrabold tracking-[-.03em] sm:text-[clamp(44px,4.6vw,64px)]">
               FROM FARMERS
@@ -144,12 +152,15 @@ export default function Home() {
                 </p>
               ))}
             </div>
-            <div className="border-t-line mt-10 grid grid-cols-1 gap-6 border-t pt-8 sm:grid-cols-3">
+            <div className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
               {aboutLabels.map((label, i) => (
-                <Reveal key={label} delay={i * 0.08}>
-                  <p className="text-forest m-0 text-[17px] leading-[1.3] font-extrabold tracking-[-.01em] uppercase sm:text-[19px]">
-                    {label}
-                  </p>
+                <Reveal key={label} delay={i * 0.08} className="h-full">
+                  <div className="border-line bg-off-white flex h-full items-center gap-3 border border-l-[3px] border-l-forest p-4">
+                    <span className="text-orange text-[12px] font-extrabold">0{i + 1}</span>
+                    <p className="text-forest m-0 text-[13px] leading-[1.3] font-extrabold tracking-[.04em] uppercase sm:text-[14px]">
+                      {label}
+                    </p>
+                  </div>
                 </Reveal>
               ))}
             </div>
