@@ -12,7 +12,6 @@ export const metadata = {
 }
 
 const heroImage = '/images/home-hero-new.png'
-const aboutImage = '/images/reconn/home-who.webp'
 const manufacturingImage = '/images/home-manufacturing-new.jpg'
 
 const aboutParagraphs = [
@@ -130,14 +129,8 @@ export default function Home() {
         </section>
 
         {/* 02 ABOUT RECONN */}
-        <section className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-5 py-10 sm:gap-12 sm:px-[7vw] sm:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-[6vw] lg:py-16">
-          <ImageReveal
-            src={aboutImage}
-            alt="A mother and daughter at a sunlit kitchen table with Reconn ghee, honey and mustard oil, farm fields outside the window"
-            sizes="55vw"
-            className="mx-auto aspect-[4/5] w-full max-w-[520px] lg:mx-0 lg:aspect-auto lg:min-h-[560px] lg:max-w-none lg:self-stretch"
-          />
-          <Reveal>
+        <section className="mx-auto max-w-[1400px] px-5 py-10 sm:px-[7vw] sm:py-14 lg:py-16">
+          <Reveal className="max-w-[860px]">
             <span className="text-forest inline-flex items-center gap-2 text-[13px] font-bold tracking-[.16em] uppercase">Who We Are</span>
             <h2 className="my-6 text-[40px] leading-[1.02] font-extrabold tracking-[-.03em] sm:text-[clamp(44px,4.6vw,64px)]">
               FROM FARMERS
