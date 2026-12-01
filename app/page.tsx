@@ -134,7 +134,7 @@ export default function Home() {
         <section className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-8 px-5 py-10 sm:gap-12 sm:px-[7vw] sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:gap-[5vw] lg:py-16">
           <ImageReveal
             src={aboutImage}
-            alt="An Indian farming family in a blooming mustard field at golden hour, holding a basket of fresh harvest"
+            alt="Desi ghee, honey with honeycomb, mustard seeds and spices on a rustic table by a window overlooking a mustard field"
             sizes="(min-width:1024px) 45vw, 100vw"
             className="mx-auto aspect-[4/5] w-full max-w-[520px] lg:mx-0 lg:max-w-none"
           />
