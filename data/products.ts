@@ -26,7 +26,7 @@ export const categories = [
     name: 'Spices',
     slug: 'spices',
     number: '04',
-    image: '/images/spices-source.png',
+    image: '/images/spices-plain.png',
     description: 'Flavour built on careful sourcing.',
   },
 ]
@@ -177,13 +177,13 @@ export const categoryCopy: Record<string, CategoryArtDirection> = {
   spices: {
     title: 'FLAVOUR THAT BRINGS EVERY DISH TO LIFE.',
     intro: 'A versatile spices category for food products that need colour, aroma and character.',
-    heroImage: '/images/spices-source.png',
-    visualImage: '/images/spices-source.png',
+    heroImage: '/images/spices-plain.png',
+    visualImage: '/images/spices-plain.png',
     visualHeading: 'FROM HARVEST TO EVERYDAY FLAVOUR.',
     usageContext: 'Presented for everyday cooking and recipe use, with attention to colour, aroma and character across the range.',
     accent: 'red',
     accentHex: '#f04424',
-    productImage: '/images/spices-source.png',
+    productImage: '/images/spices-plain.png',
     sourceImage: '/images/spices-source.png',
     steps: [
       { title: 'Harvest Sourcing', copy: 'Attention to the harvest that gives spices their character.' },
